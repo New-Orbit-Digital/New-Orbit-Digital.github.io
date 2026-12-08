@@ -20,14 +20,34 @@
 .who .hbtn{margin-left:4px;text-decoration:underline;color:inherit}
 .foot{margin:24px 0 0;text-align:center;font-size:14px}
 .foot a{color:var(--ink2)}
+[hidden]{display:none!important}
+#addbox{margin:16px 0 0}
+.addf{max-width:560px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.addh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px;border:0;margin:0 0 14px;padding:0}
+.kinds label{position:relative}
+.kinds input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.kinds span{display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:15px;color:var(--ink2)}
+.kinds input:checked+span{background:var(--accSoft);border-color:var(--acc);color:var(--acc);font-weight:500}
+.kinds input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.fld{display:block;margin:0 0 12px;font-size:14px;color:var(--ink2)}
+.fld input,.fld select{display:block;width:100%;margin-top:4px;min-height:44px}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.ppl{border:0;margin:0 0 12px;padding:0}
+.ppl legend{padding:0;margin:0 0 4px;font-size:14px;color:var(--ink2)}
+.ppl label{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:0 14px 0 0;font-size:15px;color:var(--ink)}
+.ppl input{width:18px;height:18px;margin:0;padding:0;accent-color:var(--acc)}
+.anote{margin:-4px 0 12px;font-size:13px;color:var(--ink2)}
+.addok{margin:0;padding:10px 12px;border-radius:10px;background:var(--accSoft);color:var(--acc);font-size:15px}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
-<header class="bar"><div class="bar-in"><div class="brand">GRC board</div><button type="button" class="icon" data-theme aria-label="Switch between light and dark"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button></div></header>
+<header class="bar"><div class="bar-in"><div class="brand">GRC board</div><button type="button" class="icon" id="addbtn" data-add hidden aria-expanded="false" aria-controls="addbox" aria-label="Add a task, question, milestone or project"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="icon" data-theme aria-label="Switch between light and dark"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button></div></header>
 <main class="wide">
 <p class="sub" id="view-label">Governance Review Committee</p>
 <div id="who"></div>
+<div id="addbox" hidden></div>
 <div id="view"><p class="loading">Loading&hellip;</p></div>
 <p class="foot"><a href="privacy.html">Privacy</a></p>
 </main>
@@ -39,6 +59,7 @@
   var CLIENT_ID = '763098429391-97ndv3l31s7md8ni6p5o782c7iuig535.apps.googleusercontent.com';
   var KEY = 'grc-board-session', memKey = null, gisInit = false, HAND = "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/></svg>";
   var view = document.getElementById('view'), whoEl = document.getElementById('who'), label = document.getElementById('view-label');
+  var addEl = document.getElementById('addbox'), addBtn = document.getElementById('addbtn'), choices = null, myId = '';
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function getKey() { try { return localStorage.getItem(KEY) || memKey; } catch (e) { return memKey; } }
@@ -52,6 +73,7 @@
   /* ---------- signing in ---------- */
   function showSignIn(note) {
     whoEl.innerHTML = ''; label.textContent = 'Governance Review Committee';
+    choices = null; addBtn.hidden = true; closeAdd();
     view.innerHTML = '<div class="signin">' +
       '<p class="lead">Sign in with your <strong>Emerson Waldorf school account</strong> to see the board.</p>' +
       '<div id="gbtn"><span class="muted">Loading the Google button&hellip;</span></div>' +
@@ -97,6 +119,8 @@
         : '<div class="who">Signed in as <strong>' + esc(res.name) + '</strong> (' + esc(res.email) + '). <button type="button" class="hbtn" data-signout>Sign out</button></div>';
       view.innerHTML = res.html;
       window.grcLanes();
+      choices = res.add || null; myId = choices ? choices.me : ''; addBtn.hidden = !choices;
+      if (!choices) closeAdd();
     }).catch(function (e) {
       view.innerHTML = '<p class="herr">Couldn’t load the board: ' + esc(e.message) + '.</p><button type="button" class="hbtn" data-reload>Try again</button>';
     });
@@ -110,6 +134,99 @@
   }
 
   /* ---------- lanes: window.grcLanes comes from BOARD_JS, shared with the Apps Script page ---------- */
+
+  /* ---------- adding: the + in the header (committee members only; the server checks again) ---------- */
+  var KINDS = [['task', 'Task'], ['question', 'Question'], ['milestone', 'Milestone'], ['project', 'Project']];
+  var TITLE = { task: 'What’s the task?', question: 'The question', milestone: 'Milestone name', project: 'Project name' };
+  var draft = { kind: 'task' };
+  function opt(v, t, sel) { return '<option value="' + esc(v) + '"' + (sel ? ' selected' : '') + '>' + esc(t) + '</option>'; }
+  function inside(p) { return p.role === 'Member' || p.role === 'Consultative'; }
+  function sel(name, labelText, options) { return '<label class="fld">' + labelText + '<select name="' + name + '">' + options + '</select></label>'; }
+  function text(name, labelText, value, ph) {
+    return '<label class="fld">' + labelText + '<input name="' + name + '" value="' + esc(value || '') + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + ' autocomplete="off"></label>';
+  }
+  function checks(name, legend, picked) {
+    return '<fieldset class="ppl"><legend>' + legend + '</legend>' + choices.people.filter(inside).map(function (p) {
+      return '<label><input type="checkbox" name="' + name + '" value="' + esc(p.id) + '"' + (picked.indexOf(p.id) >= 0 ? ' checked' : '') + '>' + esc(p.name) + '</label>';
+    }).join('') + '</fieldset>';
+  }
+  function people(sel0, blank, skip) {
+    return (blank ? opt('', blank, !sel0) : '') + choices.people.filter(function (p) { return p.id !== skip; })
+      .map(function (p) { return opt(p.id, p.name + (inside(p) ? '' : ' (outside the GRC)'), p.id === sel0); }).join('');
+  }
+  function readForm() {
+    var f = document.getElementById('addf'); if (!f) return;
+    var k = f.querySelector('input[name="kind"]:checked'); if (k) draft.kind = k.value;
+    ['project', 'milestone', 'title', 'status', 'waiting_on', 'to', 'accountable', 'state', 'link'].forEach(function (n) {
+      var el = f.elements[n]; if (el) draft[n] = el.value;
+    });
+    ['owners', 'people'].forEach(function (n) {
+      var els = f.querySelectorAll('input[name="' + n + '"]');
+      if (els.length) draft[n] = [].slice.call(els).filter(function (x) { return x.checked; }).map(function (x) { return x.value; });
+    });
+  }
+  function renderAdd(err) {
+    var k = draft.kind, me = draft.me, pid = draft.project || '';
+    var h = '<form class="addf" id="addf" novalidate><div class="addh"><h2>Add to the board</h2><button type="button" class="hbtn" data-addclose>Cancel</button></div>' +
+      '<fieldset class="kinds"><legend class="sr">What are you adding?</legend>' + KINDS.map(function (x) {
+        return '<label><input type="radio" name="kind" value="' + x[0] + '"' + (x[0] === k ? ' checked' : '') + '><span>' + x[1] + '</span></label>';
+      }).join('') + '</fieldset>';
+    if (k !== 'project') h += sel('project', 'Project', opt('', 'Pick a project', !pid) + choices.projects.map(function (p) { return opt(p.id, p.name, p.id === pid); }).join(''));
+    if (k === 'task') {
+      h += sel('milestone', 'Milestone', opt('', pid ? 'No milestone' : 'Pick a project first', !draft.milestone) + choices.milestones.filter(function (m) { return m.project_id === pid; })
+        .map(function (m) { return opt(m.id, m.name, m.id === draft.milestone); }).join(''));
+    }
+    h += text('title', TITLE[k], draft.title);
+    if (k === 'task') {
+      h += checks('owners', 'Who’s doing it', draft.owners || [me]);
+      h += sel('status', 'Status', choices.statuses.map(function (s) { return opt(s, s, s === (draft.status || 'Not started')); }).join(''));
+      if (draft.status === 'Waiting') h += sel('waiting_on', 'Waiting on', people(draft.waiting_on, 'Pick a person'));
+      h += text('link', 'Link (optional)', draft.link, 'https://');
+    } else if (k === 'question') {
+      h += sel('to', 'Who you’re asking', people(draft.to, 'Pick a person', me));
+      h += '<p class="anote">Their answer buttons are Yes, No and Let’s discuss. While email digests are paused, nobody is emailed: they’ll see it on the board.</p>';
+    } else if (k === 'milestone') {
+      h += '<p class="anote">Added at the end of the project’s path, as a proposal.</p>';
+    } else {
+      h += sel('state', 'Starts as', opt('Inactive', 'Inactive', draft.state !== 'Active') + opt('Active', 'Active', draft.state === 'Active'));
+      h += checks('people', 'People', draft.people || [me]);
+      h += sel('accountable', 'Accountable (optional)', people(draft.accountable, 'No one yet'));
+      h += text('link', 'Link (optional)', draft.link, 'https://');
+    }
+    h += (err ? '<p class="herr" role="alert">' + esc(err) + '</p>' : '') +
+      '<div class="hrow"><button type="submit" class="hbtn pri" data-addgo>Add ' + KINDS.filter(function (x) { return x[0] === k; })[0][1].toLowerCase() + '</button></div></form>';
+    addEl.innerHTML = h; addEl.hidden = false; addBtn.setAttribute('aria-expanded', 'true');
+  }
+  function openAdd() { draft = { kind: draft.kind || 'task', me: myId }; renderAdd(); var t = addEl.querySelector('input[name="title"]'); if (t) t.focus(); }
+  function closeAdd() { if (addEl) { addEl.innerHTML = ''; addEl.hidden = true; } if (addBtn) addBtn.setAttribute('aria-expanded', 'false'); }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-add],[data-addclose]') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-addclose') || !addEl.hidden && addEl.querySelector('#addf')) { closeAdd(); return; }
+    if (choices) openAdd();
+  });
+  document.addEventListener('change', function (e) {
+    var f = e.target && e.target.closest ? e.target.closest('#addf') : null;
+    if (!f || !/^(kind|project|status)$/.test(e.target.name)) return;
+    readForm(); if (e.target.name === 'project') draft.milestone = '';
+    renderAdd();
+  });
+  document.addEventListener('submit', function (e) {
+    if (!e.target || e.target.id !== 'addf') return;
+    e.preventDefault(); readForm();
+    var b = e.target.querySelector('[data-addgo]'), was = b.textContent; b.disabled = true; b.textContent = 'Adding…';
+    var item = { kind: draft.kind, project: draft.project, milestone: draft.milestone, title: draft.title, owners: draft.owners, status: draft.status,
+      waiting_on: draft.waiting_on, to: draft.to, people: draft.people, accountable: draft.accountable, state: draft.state, link: draft.link };
+    api('add', { session: getKey(), item: item }).then(function (res) {
+      if (res.error === 'signin') { setKey(null); showSignIn('Please sign in again.'); return; }
+      if (res.error) { renderAdd(res.error); return; }
+      var kind = draft.kind, title = draft.title;
+      draft = { kind: kind };
+      addEl.innerHTML = '<p class="addok" role="status">Added ' + esc(kind) + ' ' + esc(res.id) + ': “' + esc(title) + '”.</p>';
+      addBtn.setAttribute('aria-expanded', 'false');
+      load();
+    }).catch(function (x) { b.disabled = false; b.textContent = was; renderAdd('Didn’t save: ' + x.message); });
+  });
 
   /* ---------- raise a hand ---------- */
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
