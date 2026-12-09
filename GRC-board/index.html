@@ -19,6 +19,8 @@
 .loading{padding:36px 0;text-align:center;color:var(--ink2)}
 .who .hbtn{margin-left:4px;text-decoration:underline;color:inherit}
 .foot{margin:24px 0 0;text-align:center;font-size:14px}
+.reflink{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink2);text-decoration:none;font-size:16px}
+.reflink:hover{background:var(--raised);color:var(--ink)}.reflink[hidden]{display:none}
 .foot a{color:var(--ink2)}
 [hidden]{display:none!important}
 body:has(dialog[open]){overflow:hidden}
@@ -98,7 +100,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
-<header class="bar"><div class="bar-in"><div class="brand">GRC board</div><button type="button" class="icon" id="addbtn" data-new hidden aria-label="Start a project" title="Start a project"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="icon" data-theme aria-label="Switch between light and dark"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button></div></header>
+<header class="bar"><div class="bar-in"><div class="brand">GRC board</div><a class="reflink" id="refbtn" href="reference/" hidden>Reference</a><button type="button" class="icon" id="addbtn" data-new hidden aria-label="Start a project" title="Start a project"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="icon" data-theme aria-label="Switch between light and dark"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button></div></header>
 <main class="wide">
 <p class="sub" id="view-label">Governance Review Committee</p>
 <div id="who"></div>
@@ -121,6 +123,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   var I = {"agenda":"<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4M16 2v4\"/><path d=\"M21 12.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.5\"/><path d=\"M3 10h18\"/><path d=\"M16 19h6M19 16v6\"/></svg>","edit":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21.17 6.81a1 1 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z\"/></svg>","grip":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"6\" r=\"1\"/><circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"9\" cy=\"18\" r=\"1\"/><circle cx=\"15\" cy=\"6\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"18\" r=\"1\"/></svg>","x":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg>","plus":"<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>","check":"<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>"};
   var KEY = 'grc-board-session', memKey = null, gisInit = false;
   var view = document.getElementById('view'), whoEl = document.getElementById('who'), label = document.getElementById('view-label');
+  // The Reference page link shows only for these People ids (Justin, 2026-12-09). The page itself is unlisted, not signed in.
+  var REF_FOR = ['justin'], refBtn = document.getElementById('refbtn');
   var addBtn = document.getElementById('addbtn'), pop = document.getElementById('pop'), popBody = document.getElementById('pop-body');
   var popTitle = document.getElementById('pop-title'), popCog = document.getElementById('pop-cog'), toastEl = document.getElementById('toast');
   var B = null;          // the board reply: {me, lead, member, people}
@@ -146,7 +150,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   /* ---------- signing in ---------- */
   function showSignIn(note) {
     whoEl.innerHTML = ''; label.textContent = 'Governance Review Committee';
-    B = null; addBtn.hidden = true;
+    B = null; addBtn.hidden = true; refBtn.hidden = true;
     view.innerHTML = '<div class="signin">' +
       '<p class="lead">Sign in with your <strong>Emerson Waldorf school account</strong> to see the board.</p>' +
       '<div id="gbtn"><span class="muted">Loading the Google button&hellip;</span></div>' +
@@ -190,7 +194,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
         : '<div class="who">Signed in as <strong>' + esc(res.name) + '</strong> (' + esc(res.email) + '). <button type="button" class="hbtn" data-signout>Sign out</button></div>';
       view.innerHTML = res.html;
       window.grcLanes();
-      B = res; addBtn.hidden = !res.lead;
+      B = res; addBtn.hidden = !res.lead; refBtn.hidden = REF_FOR.indexOf(res.me) < 0;
     }).catch(function (e) {
       if (e.message === 'signed out') return;
       view.innerHTML = '<p class="herr">Couldn’t load the board: ' + esc(e.message) + '.</p><button type="button" class="hbtn" data-reload>Try again</button>';
